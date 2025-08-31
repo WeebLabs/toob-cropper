@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Toob Cropper",
+  "version": "1.0",
+  "description": "Crops any pillarboxed 16:9 video to 4:3 for display on toobs. Remembers state per site and auto-applies upon load.",
+  "permissions": ["scripting", "activeTab", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Toob Cropper"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
